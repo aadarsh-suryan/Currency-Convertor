@@ -1,0 +1,93 @@
+/* InputBox.css - readable inputs & selects */
+.inputbox-container {
+  background-color: transparent; /* card provides background */
+  padding: 6px;
+  border-radius: 8px;
+  font-size: 14px;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  box-sizing: border-box;
+}
+
+.inputbox-left, .inputbox-right {
+  width: 50%;
+  box-sizing: border-box;
+}
+
+/* labels */
+.inputbox-label,
+.inputbox-currency-label {
+  color: #374151; /* darker gray for readability */
+  margin-bottom: 8px;
+  display: inline-block;
+  font-weight: 500;
+  font-size: 13px;
+}
+
+/* Input box background panel to mimic previous white rounded input area */
+.inputbox-panel {
+  background: rgba(255,255,255,1);
+  border-radius: 10px;
+  padding: 12px;
+  box-shadow: 0 6px 14px rgba(2,6,23,0.06);
+  border: 1px solid rgba(0,0,0,0.04);
+}
+
+/* actual input element */
+.inputbox-input {
+  outline: none;
+  width: 100%;
+  background: transparent;
+  padding: 6px 0;
+  border: none;
+  font-size: 15px;
+  color: #0b0b0b; /* dark text for high contrast */
+}
+
+/* placeholder color (lighter but visible) */
+.inputbox-input::placeholder {
+  color: rgba(15, 23, 42, 0.4);
+}
+
+/* select styling */
+.inputbox-select {
+  width: 100%;
+  border-radius: 8px;
+  padding: 8px 10px;
+  background-color: #ffffff;
+  cursor: pointer;
+  outline: none;
+  border: 1px solid rgba(15, 23, 42, 0.06);
+  font-size: 14px;
+  color: #0b0b0b;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+}
+
+/* make the select visibly disabled when disabled */
+.inputbox-select[disabled] {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* right column alignment for label */
+.inputbox-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: right;
+}
+
+/* ensure the currency label sits above the select and the panel look */
+.inputbox-right .inputbox-currency-label {
+  align-self: flex-end;
+}
+
+/* small responsive */
+@media (max-width: 520px) {
+  .inputbox-container { flex-direction: column; gap: 8px; }
+  .inputbox-left, .inputbox-right { width: 100%; text-align: left; align-items: flex-start; }
+  .inputbox-right { text-align: left; }
+}

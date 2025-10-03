@@ -1,0 +1,91 @@
+/* App.css - improved contrast & readability */
+.app-container {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  color: #0b0b0b;
+}
+
+/* wrapper remains full width so background image shows on left */
+/* This is the new code to center the box */
+.app-wrapper {
+  width: 100%;
+  display: flex;
+  justify-content: center; /* Change "flex-start" to "center" */
+  /* You can remove the padding-left, it's not needed anymore */
+}
+
+/* Card: stronger opaque background, larger blur for depth, subtle shadow */
+.app-card {
+  width: 100%;
+  max-width: 460px;
+  margin: 12px 0;
+  border-radius: 12px;
+  padding: 22px;
+  background-color: rgba(255, 255, 255, 0.92); /* MUCH more opaque for legibility */
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 8px 24px rgba(2, 6, 23, 0.28);
+  border: 1px solid rgba(0,0,0,0.06);
+  box-sizing: border-box;
+}
+
+/* spacing for form groups */
+.form-group {
+  width: 100%;
+  margin-bottom: 16px;
+}
+
+/* swap row */
+.swap-container {
+  position: relative;
+  width: 100%;
+  height: 2px; /* small dividing line area */
+  margin: 10px 0;
+}
+
+/* Swap button: visible, readable */
+.swap-button {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  border: 2px solid rgba(255,255,255,0.9);
+  border-radius: 6px;
+  background-color: #2563eb; /* primary blue */
+  color: white;
+  padding: 6px 10px;
+  cursor: pointer;
+  font-weight: 600;
+  box-shadow: 0 4px 8px rgba(37,99,235,0.22);
+  transition: transform .08s ease, box-shadow .12s ease;
+}
+.swap-button:active { transform: translate(-50%, -50%) scale(.98); }
+
+/* Convert button: bigger, clear text */
+.convert-button {
+  width: 100%;
+  background-color: #2563eb;
+  color: white;
+  padding: 14px 16px;
+  border-radius: 10px;
+  border: 2px solid rgba(0,0,0,0.08);
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 10px 18px rgba(37,99,235,0.18);
+}
+.convert-button:hover { transform: translateY(-1px); }
+
+/* responsive tweak */
+@media (max-width: 520px) {
+  .app-card { max-width: 92%; padding: 18px; margin-left: 8px; }
+  .app-wrapper { justify-content: center; padding-left: 0; }
+}
